@@ -1,0 +1,13 @@
+name: Cronjob-demo
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'      # every 5 minutes (for the demo)
+  workflow_dispatch:           # adds a "Run workflow" button for testing
+
+jobs:
+  show-date:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show date and time
+        run: date
