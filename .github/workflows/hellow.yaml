@@ -20,3 +20,8 @@ jobs:
 
       - name: Show OS details
         run: cat /etc/os-release
+
+      - name: Create 10 files
+        run: |
+          touch file{1..10}
+          ls
