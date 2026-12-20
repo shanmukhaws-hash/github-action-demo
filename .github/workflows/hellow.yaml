@@ -24,4 +24,5 @@ jobs:
       - name: Create 10 files
         run: |
           touch file{1..10}
-          ls
+          pwd
+          ls -ls
