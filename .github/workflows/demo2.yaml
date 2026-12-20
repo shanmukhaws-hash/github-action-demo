@@ -1,0 +1,36 @@
+name: workflow-demo1
+
+on: push
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+
+      - name: Show date and time
+        run: date
+
+      - name: Show current folder
+        run: pwd
+
+      - name: List files
+        run: ls -la
+
+      - name: Show OS details
+        run: cat /etc/os-release
+
+      - name: Create 10 files
+        run: |
+          mkdir -p output
+          touch output/file{1..10}
+          pwd
+          ls -l output
+
+      - name: Save the files
+        uses: actions/upload-artifact@v6
+        with:
+          name: my-files
+          path: output/
+          retention-days: 7
