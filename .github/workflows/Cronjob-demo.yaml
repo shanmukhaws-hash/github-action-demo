@@ -2,7 +2,7 @@ name: Cronjob-demo
 
 on:
   schedule:
-    - cron: '*/5 * * * *'      # every 5 minutes (for the demo)
+    #- cron: '*/5 * * * *'      # every 5 minutes (for the demo)
   workflow_dispatch:           # adds a "Run workflow" button for testing
 
 jobs:
